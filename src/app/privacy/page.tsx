@@ -25,7 +25,7 @@ export default function MercedTimePrivacyPage() {
         <main className="doc">
             <div className="brand">Merced<span>Time</span></div>
             <h1>Privacy policy</h1>
-            <p className="updated">Last updated October 12, 2026 (version 1.1.1)</p>
+            <p className="updated">Last updated November 12, 2026 (version 1.2.5)</p>
 
             <p>
                 MercedTime is a Chrome extension for UC Merced students. It is an independent student project and is not
@@ -35,7 +35,19 @@ export default function MercedTimePrivacyPage() {
             <h2>What the extension does with data</h2>
             <p>
                 The extension reads pages and data from UCM Registration (reg-prod.ec.ucmerced.edu) and My Degree Path (ucmerced.uachieve.com) using the sign-in you already have in your browser, and shows it to you in its own
-                page. It reads your registrations, registration status, and degree audit.
+                page. It reads your registrations, registration status, and degree audit. If you choose to import
+                them, it also reads your test scores (AP, placement exams, and the Writing Readiness Review) from Student
+                Profile (studentssb-prod.ec.ucmerced.edu), to check prerequisites that name a test. Chrome asks for your
+                permission to reach Student Profile only when you press Import, and it is given back when you remove the
+                scores.
+            </p>
+            <p>
+                When your registration window is open, the Open registration button takes you to UCM Registration’s
+                page for entering CRNs and types in the CRNs of the sections you picked, skipping classes you are
+                already registered in. To get there it selects the semester for registration, the same as UCM
+                Registration’s own semester picker. It does not add the classes or submit your registration: you do
+                both on UCM Registration’s page. Open without autofill takes you to UCM Registration’s semester picker
+                and types nothing.
             </p>
             <p>
                 Each semester’s classes, their open seats, which courses must be taken together (corequisites, such as a
@@ -50,10 +62,12 @@ export default function MercedTimePrivacyPage() {
             <ul>
                 <li>
                     Personal academic information: your registrations, registration status, degree audit, and course
-                    history, read from UCM Registration and My Degree Path.
+                    history, read from UCM Registration and My Degree Path, and your test scores from Student Profile
+                    if you import them.
                 </li>
                 <li>
-                    Website content: the pages and data returned by reg-prod.ec.ucmerced.edu and ucmerced.uachieve.com, and
+                    Website content: the pages and data returned by reg-prod.ec.ucmerced.edu, ucmerced.uachieve.com, and
+                    studentssb-prod.ec.ucmerced.edu, and
                     the classes, seats, and degree requirements from api.mercedtime.com.
                 </li>
                 <li>
@@ -96,6 +110,7 @@ export default function MercedTimePrivacyPage() {
             <ul>
                 <li>downloaded course catalogs</li>
                 <li>the latest degree audit and course history the extension read</li>
+                <li>your test scores, if you imported them</li>
                 <li>
                     your latest registrations and registration status, so your schedule still shows when your UCM Registration sign-in has ended
                 </li>
@@ -111,7 +126,8 @@ export default function MercedTimePrivacyPage() {
             <h2>What is shared</h2>
             <p>
                 Two things about you leave your computer: the plan and settings Chrome sync carries for you, as described
-                above, and which programs’ degree requirements you download, as described below. Nothing else about you is
+                above, and which programs’ degree requirements you download, as described below. A report you choose to
+                send from the Report page goes to the developer, as described under Contact. Nothing else about you is
                 sent to the developer or to any third party. The extension has no analytics, no advertising, and no
                 tracking.
             </p>
@@ -152,15 +168,18 @@ export default function MercedTimePrivacyPage() {
                 purpose of showing you your catalog, schedule, plan, and degree audit. It is not transferred to others,
                 except where required by law. It is not used for advertising. No person reads it. Which programs’ degree
                 requirements you need is revealed to MercedTime’s server only to download those requirements. Your
-                registrations, degree audit, course history, and the names of your programs never leave your computer.
+                registrations, degree audit, course history, test scores, and the names of your programs never leave your
+                computer.
             </p>
 
             <h2>Removing your data</h2>
             <p>
                 Removing the extension from Chrome deletes the data saved on your computer. To delete the plan and settings
                 kept by Chrome sync, use Chrome’s own option to clear synced data. MercedTime’s server keeps nothing about
-                you, so there is nothing of yours there to delete. The data in UCM Registration and My Degree Path is not changed by the extension, except that “Rerun audit” asks My Degree Path to run an audit, the same as pressing
-                its own button.
+                you, so there is nothing of yours there to delete. The data in UCM Registration, My Degree Path, and Student
+                Profile is not changed by the extension, except that “Update” for your degree audit asks My Degree Path to
+                run an audit, the same as pressing its own button. Open registration only selects the semester and types
+                your CRNs into UCM Registration’s page; adding classes and submitting are left to you.
             </p>
 
             <h2>The mercedtime.com website</h2>
@@ -193,9 +212,13 @@ export default function MercedTimePrivacyPage() {
                 <a href={`mailto:${CONTACT}`}>{CONTACT}</a>
             </p>
             <p>
-                The bug report and feature request buttons in Settings open an email in your own email app, addressed to
-                the developer. Nothing is sent unless you send that email yourself. It includes the extension and Chrome
-                version and the semester you were viewing, which you can see and edit before sending.
+                The Report page, next to Settings, sends a bug report or an idea to the developer, only when you press
+                Send. It goes to MercedTime’s server (api.mercedtime.com), which emails it to the developer through Resend
+                (resend.com) as plain text. It holds what you typed, whether it is a bug or an idea, an email address only
+                if you give one for a reply, and the extension’s version, the browser’s version, your operating system,
+                your local time, and the page you sent it from. The server keeps none of it. To limit how many reports one
+                network can send, it keeps a scrambled code made from your IP address for a day, never the address
+                itself.
             </p>
         </main>
     );
