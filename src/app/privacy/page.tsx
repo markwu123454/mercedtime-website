@@ -25,7 +25,7 @@ export default function MercedTimePrivacyPage() {
         <main className="doc">
             <div className="brand">Merced<span>Time</span></div>
             <h1>Privacy policy</h1>
-            <p className="updated">Last updated November 12, 2026 (version 1.2.5)</p>
+            <p className="updated">Last updated December 22, 2026 (version 1.2.6)</p>
 
             <p>
                 MercedTime is a Chrome extension for UC Merced students. It is an independent student project and is not
@@ -51,7 +51,7 @@ export default function MercedTimePrivacyPage() {
             </p>
             <p>
                 Each semester’s classes, their open seats, which courses must be taken together (corequisites, such as a
-                course and its lab), and the degree requirements for the Roadmap come from MercedTime’s server
+                course and its lab), the degree requirements for the Roadmap, and the academic calendar come from MercedTime’s server
                 (api.mercedtime.com). The server copies the classes, seats, and corequisites from UCM Registration’s
                 public class search, the part anyone can see without signing in. When the server does not answer, the
                 extension reads classes and seats from UCM Registration instead.
@@ -68,7 +68,7 @@ export default function MercedTimePrivacyPage() {
                 <li>
                     Website content: the pages and data returned by reg-prod.ec.ucmerced.edu, ucmerced.uachieve.com, and
                     studentssb-prod.ec.ucmerced.edu, and
-                    the classes, seats, and degree requirements from api.mercedtime.com.
+                    the classes, seats, degree requirements, and academic calendar from api.mercedtime.com.
                 </li>
                 <li>
                     Page addresses: the extension sees when the browser opens UCM Registration’s menu page or returns from its sign-in, so it can open MercedTime. Addresses are not saved.
@@ -138,6 +138,7 @@ export default function MercedTimePrivacyPage() {
             <ul>
                 <li>a semester’s classes and open seats: the request names only the semester;</li>
                 <li>which courses are corequisites, for every course at once: the request carries nothing;</li>
+                <li>the academic calendar (holidays, deadlines, and finals): the request carries nothing;</li>
                 <li>the list of all degree requirements: the request carries nothing;</li>
                 <li>
                     the requirements for your programs and for General Education: the Degree page’s Roadmap and the Plan
@@ -149,7 +150,7 @@ export default function MercedTimePrivacyPage() {
             <p>
                 No request to the server carries your cookies, name, student ID, courses, or grades. Like any web request,
                 they reveal your IP address to Vercel; MercedTime’s database does not store it. The server stores nothing
-                about you: only the degree requirements, and the public class lists, seat counts, and corequisites it reads
+                about you: only the degree requirements, the academic calendar, and the public class lists, seat counts, and corequisites it reads
                 from UCM Registration. The Roadmap is
                 worked out on your computer. Data is not sold, not transferred, and not used for anything other than
                 showing it to you in the extension.
